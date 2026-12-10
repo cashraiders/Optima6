@@ -6,8 +6,8 @@ The iPhone game keeps a live top 25 for each of its 96 cooking competitions. Fin
 
 1. Sign in to the Netlify team that will own the service. Netlify Server currently requires a credit-based plan, including the credit-based Free plan, or an Enterprise plan with credits.
 2. Drag the entire **Backend** folder into [Netlify Drop](https://app.netlify.com/drop). The signed-in source deployment installs the locked dependencies and builds the server on Node.js 24. Choose a public project if your team defaults to private projects.
-3. For the first deployment, set the project name to **mise-contest-74c3a9** in Netlify project configuration. The shipped app connects to `wss://mise-contest-74c3a9.netlify.app/api/contest`. New Netlify projects receive a randomly assigned URL. To use an existing project or another name, change the production URL in `MeatMaster/Network/MiseContestWire.swift` before building the iPhone app.
-4. Open the project URL. Its status page performs a real WebSocket handshake. An available service displays **WebSocket service is ready.** Future deployments can be dropped on the same project's Deploys page.
+3. Configure `meat.meatmasterapp.com` as the project's custom domain. The shipped app connects to `wss://meat.meatmasterapp.com/api/contest`. If the service moves to another domain, update the production URL in `MeatMaster/Network/MiseContestWire.swift` before building the iPhone app.
+4. Open `https://meat.meatmasterapp.com/`. Its status page performs a real WebSocket handshake. An available service displays **WebSocket service is ready.** Future deployments can be dropped on the same project's Deploys page.
 
 The service uses the Netlify Server entry point in `netlify/server/index.mjs` and Netlify Blobs with automatic site credentials. No separate database account, WebSocket provider or API key is required. The iPhone app starts offline immediately and the player never enters a URL or creates an account.
 

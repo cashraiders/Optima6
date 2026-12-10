@@ -75,7 +75,7 @@ final class MiseContestWire: ObservableObject {
             return URL(string: "ws://127.0.0.1:\(port)/api/contest")!
         }
         #endif
-        return URL(string: "wss://mise-contest-74c3a9.netlify.app/api/contest")!
+        return URL(string: "wss://meat.meatmasterapp.com/api/contest")!
     }
 
     func open() {
