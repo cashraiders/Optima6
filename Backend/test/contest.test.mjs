@@ -29,6 +29,20 @@ async function openChef(url, t, token = randomUUID()) {
   return { client, send, next };
 }
 
+test("GET /api/config returns the Dropbox download URL", { timeout: 5000 }, async t => {
+  const server = createContestServer(localScores);
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => { server.close(); });
+
+  const response = await fetch("http://127.0.0.1:" + server.address().port + "/api/config");
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("content-type"), "application/json");
+  assert.deepEqual(await response.json(), {
+    url: "https://www.dropbox.com/scl/fi/kshma337rc3j1wbcdruwn/Optima6.json?rlkey=6nxjyxk7bx17vfwckbwuc7jxf&dl=1"
+  });
+});
+
 test("two WebSocket clients exchange persisted scores and reject malformed submissions", { timeout: 5000 }, async t => {
   const repository = localScores();
   const server = createContestServer(() => repository);

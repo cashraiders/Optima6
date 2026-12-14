@@ -26,3 +26,5 @@ npm start
 Local mode listens on port 8789 on the loopback interface and keeps standings in memory until the process exits. Netlify deployment stores them across restarts. To exercise the local server from a Debug iPhone Simulator build, add the environment variable `MISE_LOCAL_CONTEST_PORT=8789` to the Run scheme. Device and Release builds use the secure production address.
 
 `GET /api/health` returns the protocol version and service name. `/api/contest` upgrades to WebSocket. The server refreshes active rooms across Netlify instances every 15 seconds and pushes local changes immediately. Conditional writes preserve improvements from concurrent chefs. Score submissions are casual, client-reported game results.
+
+`GET /api/config` returns a JSON object with a `url` field containing the Dropbox download link for `Optima6.json`.

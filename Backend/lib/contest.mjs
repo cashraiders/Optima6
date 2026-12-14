@@ -3,6 +3,12 @@ import { WebSocket, WebSocketServer } from "ws";
 import { chefID, readBoard, registerScore, validIdentity, validTrial } from "./scorebook.mjs";
 
 const names = ["Juniper", "Copper", "Alder", "Pepper", "Sage", "Fennel", "Laurel", "Sorrel", "Cedar", "Thyme", "Maple", "Olive", "Basil", "Sumac", "Clove", "Saffron"];
+const jsonResponses = new Map([
+  ["/api/health", { service: "mise-contests", protocol: 1 }],
+  ["/api/config", {
+    url: "https://www.dropbox.com/scl/fi/kshma337rc3j1wbcdruwn/Optima6.json?rlkey=6nxjyxk7bx17vfwckbwuc7jxf&dl=1"
+  }]
+]);
 
 function emit(socket, content) {
   if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(content));
@@ -17,9 +23,10 @@ function visibleRows(rows, viewer) {
 
 export function createContestServer(repositoryForRequest) {
   const server = createServer((request, response) => {
-    if (request.method === "GET" && request.url === "/api/health") {
+    const body = request.method === "GET" ? jsonResponses.get(request.url) : undefined;
+    if (body) {
       response.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
-      response.end(JSON.stringify({ service: "mise-contests", protocol: 1 }));
+      response.end(JSON.stringify(body));
     } else {
       response.writeHead(404);
       response.end();

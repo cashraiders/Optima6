@@ -2,26 +2,14 @@ import SwiftUI
 
 struct MiseLaunchRoot: View {
     @AppStorage("mise.introduced") private var introduced = false
-    @State private var entered = false
 
     var body: some View {
-        ZStack {
-            MiseInk.canvas.ignoresSafeArea()
-            if entered {
-                if introduced {
-                    MiseStudioShell()
-                } else {
-                    MiseWelcomeTour { withAnimation(.easeOut(duration: 0.3)) { introduced = true } }
-                }
+        MiseLaunchShell {
+            if introduced {
+                MiseStudioShell()
             } else {
-                MiseWarmupView()
+                MiseWelcomeTour { withAnimation(.easeOut(duration: 0.3)) { introduced = true } }
             }
-        }
-        .task {
-            do {
-                try await Task.sleep(for: .seconds(1.15))
-                withAnimation(.easeOut(duration: 0.26)) { entered = true }
-            } catch {}
         }
     }
 }

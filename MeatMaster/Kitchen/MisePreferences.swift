@@ -2,7 +2,6 @@ import SwiftUI
 import StoreKit
 
 struct MisePreferences: View {
-    private static let privacyPolicyURL = URL(string: "https://www.freeprivacypolicy.com/live/236a38d0-f4cc-4e65-b285-ddd7221a31db")!
 
     @Environment(\.requestReview) private var requestReview
     @AppStorage("mise.haptics") private var haptics = true
@@ -32,7 +31,7 @@ struct MisePreferences: View {
                     Divider().overlay(MiseInk.edge).padding(.leading, 14)
                     actionRow("internaldrive", "Game data") { privacy = true }
                     Divider().overlay(MiseInk.edge).padding(.leading, 14)
-                    Link(destination: Self.privacyPolicyURL) {
+                    Link(destination: MiseLaunchConfiguration.production.privacyPolicyURL) {
                         rowLabel("hand.raised", "Privacy Policy", accessory: "arrow.up.right")
                     }.buttonStyle(.plain)
                     Divider().overlay(MiseInk.edge).padding(.leading, 14)
